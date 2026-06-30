@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Conviva — Cuidado multidisciplinar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --salvia:#3f6b5c; --salvia-esc:#2c4d42; --areia:#f4f0e7;
+  --areia-esc:#e8e1d2; --ambar:#d99a3c; --tinta:#26302b;
+  --tinta-suave:#5c6660; --branco:#fcfaf5;
+  --radius:14px; --maxw:1140px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--tinta);background:var(--areia);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--salvia);font-weight:600;margin-bottom:14px}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(244,240,231,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--areia-esc)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Fraunces',serif;font-size:1.45rem;font-weight:600;display:flex;align-items:center;gap:9px}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:var(--ambar);display:inline-block}
+.nav-links{display:flex;gap:34px;font-size:.95rem;font-weight:500}
+.nav-links a{color:var(--tinta-suave);transition:color .2s}
+.nav-links a:hover{color:var(--salvia)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--salvia);color:var(--branco);padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:background .2s,transform .15s}
+.btn:hover{background:var(--salvia-esc);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--salvia);border:1.5px solid var(--salvia)}
+.btn-ghost:hover{background:var(--salvia);color:var(--branco)}
+.menu-toggle{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--tinta)}
+
+/* hero */
+.hero{padding:84px 0 70px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.5vw,4.1rem);margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--salvia)}
+.hero p.lead{font-size:1.15rem;color:var(--tinta-suave);max-width:38ch;margin-bottom:32px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-art{position:relative;aspect-ratio:4/5;border-radius:24px;background:linear-gradient(150deg,var(--salvia),var(--salvia-esc));overflow:hidden;box-shadow:0 30px 60px -25px rgba(44,77,66,.5)}
+.hero-art .orb{position:absolute;border-radius:50%}
+.hero-art .o1{width:240px;height:240px;background:rgba(217,154,60,.35);top:-50px;right:-40px;filter:blur(8px)}
+.hero-art .o2{width:160px;height:160px;background:rgba(252,250,245,.15);bottom:40px;left:-30px}
+.hero-art .label{position:absolute;bottom:26px;left:26px;right:26px;color:var(--branco)}
+.hero-art .label span{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.hero-art .label h3{font-size:1.5rem;margin-top:6px;color:var(--branco)}
+.trust{display:flex;gap:40px;margin-top:48px;flex-wrap:wrap}
+.trust div strong{font-family:'Fraunces',serif;font-size:2rem;color:var(--salvia);display:block}
+.trust div span{font-size:.9rem;color:var(--tinta-suave)}
+
+/* especialidades */
+section{padding:84px 0}
+.sec-head{max-width:60ch;margin-bottom:46px}
+.sec-head h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:14px}
+.sec-head p{color:var(--tinta-suave);font-size:1.05rem}
+.esp-layout{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
+.esp-tabs{display:flex;flex-direction:column;gap:6px}
+.esp-tab{text-align:left;background:none;border:none;padding:16px 18px;border-radius:12px;cursor:pointer;font-family:'Fraunces',serif;font-size:1.2rem;color:var(--tinta-suave);display:flex;align-items:center;gap:12px;transition:all .2s}
+.esp-tab .num{font-size:.8rem;font-family:'Inter';font-weight:600;color:var(--ambar);min-width:24px}
+.esp-tab:hover{background:var(--areia-esc)}
+.esp-tab.active{background:var(--salvia);color:var(--branco)}
+.esp-tab.active .num{color:var(--areia)}
+.esp-panel{background:var(--branco);border-radius:var(--radius);padding:40px;min-height:300px;box-shadow:0 18px 40px -28px rgba(44,77,66,.4)}
+.esp-panel h3{font-size:1.8rem;margin-bottom:8px}
+.esp-panel .prof{color:var(--salvia);font-weight:600;margin-bottom:18px}
+.esp-panel p{color:var(--tinta-suave);margin-bottom:24px;max-width:54ch}
+.esp-tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.esp-tags span{background:var(--areia);padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:500;color:var(--salvia-esc)}
+
+/* equipe */
+.equipe{background:var(--salvia-esc);color:var(--areia)}
+.equipe .eyebrow{color:var(--ambar)}
+.equipe .sec-head h2{color:var(--branco)}
+.equipe .sec-head p{color:rgba(244,240,231,.75)}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+.team-card{background:rgba(252,250,245,.06);border:1px solid rgba(244,240,231,.12);border-radius:var(--radius);padding:26px;transition:transform .2s,background .2s}
+.team-card:hover{transform:translateY(-4px);background:rgba(252,250,245,.1)}
+.avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--ambar),var(--salvia));display:flex;align-items:center;justify-content:center;font-family:'Fraunces';font-size:1.4rem;color:var(--branco);font-weight:600;margin-bottom:16px}
+.team-card h4{font-family:'Fraunces';font-size:1.25rem;font-weight:500;margin-bottom:4px}
+.team-card .role{color:var(--ambar);font-size:.9rem;font-weight:500;margin-bottom:2px}
+.team-card .crp{font-size:.8rem;color:rgba(244,240,231,.6)}
+
+/* agendamento */
+.agenda-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.form-card{background:var(--branco);border-radius:var(--radius);padding:38px;box-shadow:0 18px 40px -28px rgba(44,77,66,.4)}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:13px 15px;border:1.5px solid var(--areia-esc);border-radius:10px;font-family:inherit;font-size:.98rem;background:var(--areia);transition:border .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--salvia)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-card .btn{width:100%;justify-content:center;margin-top:6px}
+.form-msg{margin-top:16px;padding:14px;border-radius:10px;background:#e7f0ec;color:var(--salvia-esc);font-size:.92rem;display:none}
+.contato-info h3{font-size:1.5rem;margin-bottom:24px}
+.info-item{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start}
+.info-item .ico{width:42px;height:42px;border-radius:10px;background:var(--areia-esc);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.2rem}
+.info-item strong{display:block;font-size:.95rem}
+.info-item span{color:var(--tinta-suave);font-size:.92rem}
+.map{margin-top:8px;border-radius:var(--radius);overflow:hidden;height:240px;background:var(--areia-esc);position:relative}
+.map iframe{width:100%;height:100%;border:0}
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:60;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px -6px rgba(37,211,102,.6);font-size:1.6rem;transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+
+/* footer */
+footer{background:var(--tinta);color:rgba(244,240,231,.7);padding:54px 0 30px}
+.foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:36px}
+footer .logo{color:var(--branco);margin-bottom:10px}
+footer p{font-size:.92rem;max-width:30ch}
+.foot-col h5{color:var(--branco);font-size:.95rem;margin-bottom:14px;font-weight:600;font-family:'Inter'}
+.foot-col a{display:block;font-size:.9rem;margin-bottom:8px;transition:color .2s}
+.foot-col a:hover{color:var(--ambar)}
+.foot-bottom{border-top:1px solid rgba(244,240,231,.12);padding-top:22px;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media(max-width:860px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;background:var(--areia);flex-direction:column;padding:20px 24px;gap:18px;border-bottom:1px solid var(--areia-esc)}
+  .menu-toggle{display:block}
+  .hero-grid,.esp-layout,.agenda-grid{grid-template-columns:1fr;gap:36px}
+  .esp-tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .esp-tab{white-space:nowrap;font-size:1rem}
+  .hero-art{max-width:380px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo"><span class="dot"></span>Conviva</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#especialidades">Especialidades</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#agendar">Agendar</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <a href="#agendar" class="btn" style="margin-left:20px">Agendar consulta</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Clínica multidisciplinar</p>
+      <h1>Vários olhares,<br><em>um só cuidado</em> com você.</h1>
+      <p class="lead">Psicologia, fisioterapia, nutrição e fonoaudiologia trabalhando em conjunto, num plano de cuidado pensado para a sua história.</p>
+      <div class="hero-cta">
+        <a href="#agendar" class="btn">Agendar consulta</a>
+        <a href="#especialidades" class="btn btn-ghost">Ver especialidades</a>
+      </div>
+      <div class="trust">
+        <div><strong>6</strong><span>especialidades integradas</span></div>
+        <div><strong>12</strong><span>profissionais na equipe</span></div>
+        <div><strong>+4mil</strong><span>atendimentos por ano</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="orb o1"></span>
+      <span class="orb o2"></span>
+      <div class="label">
+        <span>Atendimento humanizado</span>
+        <h3>Cada pessoa é um conjunto, não um sintoma.</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="especialidades">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">O que tratamos</p>
+      <h2>Especialidades que conversam entre si</h2>
+      <p>Selecione uma área para conhecer a abordagem e o profissional responsável.</p>
+    </div>
+    <div class="esp-layout">
+      <div class="esp-tabs" id="espTabs" role="tablist"></div>
+      <div class="esp-panel" id="espPanel"></div>
+    </div>
+  </div>
+</section>
+
+<section class="equipe" id="equipe">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Quem cuida de você</p>
+      <h2>Nossa equipe</h2>
+      <p>Profissionais registrados, com formação contínua e prática colaborativa.</p>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+</section>
+
+<section id="agendar">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Marque seu horário</p>
+      <h2>Agendar consulta</h2>
+      <p>Preencha os dados e a recepção confirma seu horário por WhatsApp em até 1 dia útil.</p>
+    </div>
+    <div class="agenda-grid" id="contato">
+      <div class="form-card">
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="Como podemos te chamar?">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tel">Telefone / WhatsApp</label>
+            <input type="tel" id="tel" placeholder="(00) 00000-0000">
+          </div>
+          <div class="field">
+            <label for="esp">Especialidade</label>
+            <select id="esp"></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="data">Data preferida</label>
+            <input type="date" id="data">
+          </div>
+          <div class="field">
+            <label for="periodo">Período</label>
+            <select id="periodo">
+              <option>Manhã</option><option>Tarde</option><option>Indiferente</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="obs">Observações (opcional)</label>
+          <textarea id="obs" rows="2" placeholder="Conta pra gente o que você precisa"></textarea>
+        </div>
+        <button class="btn" id="enviar">Solicitar agendamento</button>
+        <div class="form-msg" id="formMsg">Recebemos sua solicitação! Em breve confirmamos por WhatsApp.</div>
+      </div>
+      <div class="contato-info">
+        <h3>Onde nos encontrar</h3>
+        <div class="info-item">
+          <div class="ico">📍</div>
+          <div><strong>Endereço</strong><span>Rua das Acácias, 240 — Centro, sua cidade</span></div>
+        </div>
+        <div class="info-item">
+          <div class="ico">🕒</div>
+          <div><strong>Horário</strong><span>Seg a Sex, 8h às 19h · Sáb, 8h às 12h</span></div>
+        </div>
+        <div class="info-item">
+          <div class="ico">💬</div>
+          <div><strong>WhatsApp</strong><span><a href="https://wa.me/5500000000000" style="color:var(--salvia);font-weight:600">(00) 00000-0000</a></span></div>
+        </div>
+        <div class="map">
+          <iframe loading="lazy" title="Mapa da clínica"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-46.65%2C-23.57%2C-46.62%2C-23.55&layer=mapnik"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><span class="dot"></span>Conviva</a>
+        <p>Clínica multidisciplinar dedicada ao cuidado integrado da saúde física e emocional.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Navegação</h5>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#agendar">Agendar</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contato</h5>
+        <a href="https://wa.me/5500000000000">WhatsApp</a>
+        <a href="mailto:contato@conviva.com.br">contato@conviva.com.br</a>
+        <a href="#contato">Como chegar</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Clínica Conviva. Todos os direitos reservados.</span>
+      <span>CNPJ 00.000.000/0001-00</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5500000000000" class="wa-float" aria-label="Falar no WhatsApp">💬</a>
+
+<script>
+const especialidades=[
+ {nome:"Psicologia",prof:"Dra. Helena Marques · CRP 06/00000",desc:"Acompanhamento terapêutico para ansiedade, luto, relações e desenvolvimento pessoal, com abordagem baseada em evidências.",tags:["Terapia individual","Casal","Adolescentes","Ansiedade"]},
+ {nome:"Fisioterapia",prof:"Dr. Rafael Tavares · CREFITO 0/00000",desc:"Reabilitação ortopédica, postural e respiratória, com avaliação funcional e plano de exercícios personalizado.",tags:["Ortopédica","RPG","Pós-cirúrgico","Pilates clínico"]},
+ {nome:"Nutrição",prof:"Dra. Camila Reis · CRN 0/00000",desc:"Reeducação alimentar individualizada, sem dietas restritivas, alinhada à sua rotina e objetivos de saúde.",tags:["Clínica","Esportiva","Comportamental","Gestantes"]},
+ {nome:"Fonoaudiologia",prof:"Dra. Bianca Lopes · CRFa 0-00000",desc:"Avaliação e terapia de fala, linguagem, voz e deglutição, para crianças e adultos.",tags:["Linguagem infantil","Voz","Deglutição","Audição"]},
+ {nome:"Psicopedagogia",prof:"Dra. Marina Costa · ABPp 00000",desc:"Apoio a dificuldades de aprendizagem, com avaliação e intervenção articuladas à escola e à família.",tags:["Aprendizagem","Avaliação","Apoio escolar"]},
+ {nome:"Terapia Ocupacional",prof:"Dr. Lucas Andrade · CREFITO 0/00000",desc:"Promoção de autonomia nas atividades do dia a dia, com foco em integração sensorial e reabilitação.",tags:["Integração sensorial","Autonomia","Reabilitação"]}
+];
+
+// tabs
+const tabsEl=document.getElementById('espTabs');
+const panelEl=document.getElementById('espPanel');
+const espSelect=document.getElementById('esp');
+especialidades.forEach((e,i)=>{
+  const b=document.createElement('button');
+  b.className='esp-tab'+(i===0?' active':'');
+  b.setAttribute('role','tab');
+  b.innerHTML=`<span class="num">0${i+1}</span>${e.nome}`;
+  b.onclick=()=>selecionar(i);
+  tabsEl.appendChild(b);
+  const o=document.createElement('option');o.textContent=e.nome;espSelect.appendChild(o);
+});
+function selecionar(i){
+  document.querySelectorAll('.esp-tab').forEach((t,j)=>t.classList.toggle('active',i===j));
+  const e=especialidades[i];
+  panelEl.innerHTML=`<h3>${e.nome}</h3><p class="prof">${e.prof}</p><p>${e.desc}</p>
+    <div class="esp-tags">${e.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+    <a href="#agendar" class="btn" onclick="document.getElementById('esp').value='${e.nome}'">Agendar com ${e.nome}</a>`;
+}
+selecionar(0);
+
+// equipe
+const equipe=[
+ {n:"Helena Marques",r:"Psicóloga",c:"CRP 06/00000"},
+ {n:"Rafael Tavares",r:"Fisioterapeuta",c:"CREFITO 0/00000"},
+ {n:"Camila Reis",r:"Nutricionista",c:"CRN 0/00000"},
+ {n:"Bianca Lopes",r:"Fonoaudióloga",c:"CRFa 0-00000"},
+ {n:"Marina Costa",r:"Psicopedagoga",c:"ABPp 00000"},
+ {n:"Lucas Andrade",r:"Terapeuta ocupacional",c:"CREFITO 0/00000"}
+];
+const tg=document.getElementById('teamGrid');
+equipe.forEach(p=>{
+  const ini=p.n.split(' ').map(x=>x[0]).slice(0,2).join('');
+  const d=document.createElement('div');d.className='team-card';
+  d.innerHTML=`<div class="avatar">${ini}</div><h4>${p.n}</h4><div class="role">${p.r}</div><div class="crp">${p.c}</div>`;
+  tg.appendChild(d);
+});
+
+// form
+document.getElementById('enviar').onclick=()=>{
+  const nome=document.getElementById('nome').value.trim();
+  const tel=document.getElementById('tel').value.trim();
+  const msg=document.getElementById('formMsg');
+  if(!nome||!tel){msg.style.display='block';msg.style.background='#f6e7e3';msg.style.color='#9a3b28';msg.textContent='Preencha ao menos nome e telefone para continuar.';return;}
+  msg.style.display='block';msg.style.background='#e7f0ec';msg.style.color='#2c4d42';
+  msg.textContent='Recebemos sua solicitação! Em breve confirmamos por WhatsApp.';
+};
+
+// menu mobile
+document.getElementById('menuToggle').onclick=()=>document.getElementById('navLinks').classList.toggle('open');
+document.querySelectorAll('#navLinks a').forEach(a=>a.onclick=()=>document.getElementById('navLinks').classList.remove('open'));
+</script>
+</body>
+</html>
